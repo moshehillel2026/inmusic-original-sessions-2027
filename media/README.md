@@ -1,0 +1,1 @@
+Required MP4 files from the private preview ZIP: kmo-sheani.mp4, yesh-regaim.mp4, hasod.mp4, ad-shetehi.mp4, matana.mp4. Upload using authenticated Git from your computer. Do not expose this private material publicly.
