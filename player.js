@@ -3,7 +3,7 @@ const songs=[
  {id:'yesh-regaim',title:'יש רגעים',mood:'ילדות, זיכרונות ונוסטלגיה',seconds:219.77},
  {id:'hasod',title:'הסוד הנסתר',mood:'אמונה ומאבק פנימי',seconds:228.3,src:'media/'+encodeURIComponent('הסוד הנסתר - InMusic Studio.mp4'),fallback:'media/hasod.mp4'},
  {id:'ad-shetehi',title:'עד שתהיי כאן',mood:'געגוע ותקווה',seconds:189.6},
- {id:'matana',title:'המתנה שלי',mood:'אהבה והקדשה',seconds:224.04}
+ {id:'matana',title:'המתנה שלי',mood:'אהבה והקדשה',seconds:224.04,src:'media/'+encodeURIComponent('המתנה שלי - InMusic Studio M.mp4')}
 ];
 const $=id=>document.getElementById(id), media=$('media'), seek=$('seek'), status=$('status');let current=0, audioMode=false, seeking=false, fallbackUsed=false, playRequested=false;
 const fmt=s=>Number.isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
