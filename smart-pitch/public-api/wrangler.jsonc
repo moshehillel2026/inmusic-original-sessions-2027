@@ -1,0 +1,11 @@
+{
+  // Public API used by the player. Not deployed. Values below are placeholders until management approves deployment.
+  "name": "inmusic-pitch-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "vars": { "ALLOWED_ORIGINS": "https://moshehillel2026.github.io" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "inmusic-pitch", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "../db/migrations" }
+  ]
+}

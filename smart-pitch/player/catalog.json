@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "songs": [
+    { "id": "gur-aryeh", "title": "גור אריה", "mood": "אהבת אב לבנו", "genre": "", "seconds": 256.6, "src": "media/gur-aryeh.mp4.mp4", "fallback": null, "cover": "covers/gur-aryeh.webp.png", "captions": null, "lyrics": "", "credits": "" },
+    { "id": "kmo-sheani", "title": "כמו שאני", "mood": "אהבה וקבלה", "genre": "", "seconds": 236.8, "src": "kmo-sheani.mp4", "fallback": null, "cover": "covers/kmo-sheani.jpg", "captions": null, "lyrics": "", "credits": "" },
+    { "id": "yesh-regaim", "title": "יש רגעים", "mood": "ילדות, זיכרונות ונוסטלגיה", "genre": "", "seconds": 219.77, "src": "media/yesh-regaim.mp4", "fallback": null, "cover": "covers/yesh-regaim.jpg", "captions": null, "lyrics": "", "credits": "" },
+    { "id": "hasod", "title": "הסוד הנסתר", "mood": "אמונה ומאבק פנימי", "genre": "", "seconds": 228.3, "src": "media/הסוד הנסתר - InMusic Studio.mp4", "fallback": null, "cover": "covers/hasod.jpg", "captions": null, "lyrics": "", "credits": "" },
+    { "id": "ad-shetehi", "title": "עד שתהיי כאן", "mood": "געגוע ותקווה", "genre": "", "seconds": 189.6, "src": "media/ad-shetehi.mp4", "fallback": null, "cover": "covers/ad-shetehi.jpg", "captions": null, "lyrics": "", "credits": "" },
+    { "id": "matana", "title": "המתנה שלי", "mood": "אהבה והקדשה", "genre": "", "seconds": 227.83, "src": "media/המתנה שלי - InMusic Studio M.mp4", "fallback": "media/matana.mp4", "cover": "covers/matana.jpg", "captions": null, "lyrics": "", "credits": "" }
+  ]
+}

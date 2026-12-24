@@ -1,0 +1,14 @@
+{
+  // Private admin centre. Not deployed. ADMIN_KEY_HASH is a secret: `wrangler secret put ADMIN_KEY_HASH`.
+  "name": "inmusic-pitch-admin",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": { "ENVIRONMENT": "production", "PLAYER_URL": "https://moshehillel2026.github.io/inmusic-original-sessions-2027/" },
+  // run_worker_first: every file, not only the API, passes the login check.
+  "assets": { "directory": "./ui", "binding": "ASSETS", "run_worker_first": true, "html_handling": "none" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "inmusic-pitch", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "../db/migrations" }
+  ]
+}

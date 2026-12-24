@@ -1,0 +1,168 @@
+{
+  "ranAt": "2026-12-24T11:32:19.613Z",
+  "fullSong": true,
+  "passed": 13,
+  "total": 13,
+  "unexpectedErrors": [],
+  "results": [
+    {
+      "number": 1,
+      "name": "יצירת שלושה נמענים וקישורים שונים",
+      "ok": true,
+      "evidence": {
+        "recipients": 3,
+        "links": [
+          "http://localhost:8850/?p=pUFz…",
+          "http://localhost:8850/?p=a2aw…",
+          "http://localhost:8850/?p=jJBh…"
+        ]
+      }
+    },
+    {
+      "number": 2,
+      "name": "האזנה חלקית לשיר",
+      "ok": true,
+      "evidence": {
+        "playerPosition": 14.05642,
+        "recordedSeconds": 14.05642,
+        "stoppedAt": 14.05642,
+        "completion": 0.06583760068154733
+      }
+    },
+    {
+      "number": 3,
+      "name": "האזנה מלאה לשיר",
+      "ok": true,
+      "evidence": {
+        "song": "test-song",
+        "duration": 24,
+        "recordedSeconds": 24,
+        "completion": 1,
+        "productionSong": {
+          "song": "ad-shetehi",
+          "duration": 189.6,
+          "recordedSeconds": 189.6,
+          "completion": 1
+        }
+      }
+    },
+    {
+      "number": 4,
+      "name": "האזנה חוזרת",
+      "ok": true,
+      "evidence": {
+        "listens": 2,
+        "repeats": 1
+      }
+    },
+    {
+      "number": 5,
+      "name": "מעבר בין מספר שירים",
+      "ok": true,
+      "evidence": {
+        "order": [
+          "matana",
+          "gur-aryeh",
+          "yesh-regaim"
+        ],
+        "skipAndMuteNotCounted": 2.7886480000000002
+      }
+    },
+    {
+      "number": 6,
+      "name": "מובייל ודסקטופ",
+      "ok": true,
+      "evidence": {
+        "mobile": "412x892",
+        "desktop": "1440x900",
+        "horizontalOverflow": false
+      }
+    },
+    {
+      "number": 7,
+      "name": "קישור שהועבר לאדם נוסף",
+      "ok": true,
+      "evidence": {
+        "visits": 3,
+        "distinctBrowsers": 2,
+        "returnVisitSameBrowser": true,
+        "refreshNotCounted": true,
+        "wording": "קישור אחד לפחות נפתח ביותר מדפדפן אחד. ייתכן שהנמען עבר מכשיר, או שהקישור הועבר לאדם נוסף."
+      }
+    },
+    {
+      "number": 8,
+      "name": "סירוב לאנליטיקס",
+      "ok": true,
+      "evidence": {
+        "postRequests": 0,
+        "recordedVisits": 0,
+        "playedSeconds": 12,
+        "linkPreviewsIgnored": 3
+      }
+    },
+    {
+      "number": 9,
+      "name": "השבתת שירות האנליטיקס",
+      "ok": true,
+      "evidence": {
+        "continuedDuringOutage": true,
+        "newVisitDuringOutage": "נגן מלא מתוך catalog.json",
+        "songs": 6
+      }
+    },
+    {
+      "number": 10,
+      "name": "חסימת גישה לא מורשית למרכז הניהול",
+      "ok": true,
+      "evidence": {
+        "codes": {
+          "/": 302,
+          "/app.js": 302,
+          "/api/recipients": 401,
+          "/api/stats": 401,
+          "/api/export/plays": 401
+        },
+        "wrongKey": "נדחה"
+      }
+    },
+    {
+      "number": 11,
+      "name": "הוספת יצירה חדשה ללא שינוי קוד",
+      "ok": true,
+      "evidence": {
+        "songsInPlayer": 7,
+        "played": "test-song",
+        "captions": true,
+        "lyrics": true
+      }
+    },
+    {
+      "number": 12,
+      "name": "התאמה בין האירועים ללוח הבקרה",
+      "ok": true,
+      "evidence": {
+        "shown": {
+          "קישורים פעילים": "3",
+          "ביקורים": "5",
+          "האזנות": "6",
+          "זמן האזנה": "4:24 דק׳",
+          "השלמה ממוצעת": "45%",
+          "האזנות חוזרות": "1"
+        },
+        "playedSeconds": 264.58697,
+        "recordedSeconds": 264.60467800000004,
+        "csvRows": 7
+      }
+    },
+    {
+      "number": "13 (נוסף)",
+      "name": "ביטול קישור ומחיקת נתונים על ידי המאזין",
+      "ok": true,
+      "evidence": {
+        "sessionsAfterDeletion": 1,
+        "revokedLink": "חסום"
+      }
+    }
+  ]
+}

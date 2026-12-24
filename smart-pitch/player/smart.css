@@ -1,0 +1,11 @@
+/* Additions to style.css for V1.1. Existing rules are untouched. */
+[hidden]{display:none!important}
+.greeting{padding:17px 21px;margin-bottom:20px}.greeting p:last-child{margin:0;font-size:16px;line-height:1.7;color:#f5f0e4;white-space:pre-line}
+.song-info{margin-top:14px;border-top:1px solid #e7d4a82c;padding-top:12px;color:#c6cede;font-size:14px;line-height:1.8}.song-info summary{color:var(--gold);cursor:pointer;min-height:32px}.song-info p{margin:8px 0;white-space:pre-line}.song-info p:empty{display:none}
+.privacy-link{background:none;border:0;padding:6px;color:#aeb9cd;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.consent{position:fixed;z-index:20;inset-inline-start:20px;bottom:20px;width:min(410px,calc(100vw - 24px));max-height:calc(100dvh - 40px);overflow:auto;padding:18px 20px;border-radius:20px;background:linear-gradient(150deg,#262b3f,#151a28 30%,#0d111a 85%);box-shadow:inset 0 1px 1px #f1e4c82c,0 18px 50px #000c}
+.consent h2{font-size:18px;margin:0 0 6px}.consent p,.consent summary{font-size:13px;line-height:1.65;color:#c0c9da;margin:0 0 9px}.consent summary{color:var(--gold);cursor:pointer}
+.consent-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.consent-actions button{min-height:46px;border-radius:13px;border:1px solid #d8b87280;background:linear-gradient(145deg,#f4e0a62e,#795e3226 42%,#121927 80%);color:#f5dfae;font-size:15px}
+.consent #consent-status{margin:8px 0 0}.consent #consent-status:empty{display:none}
+.inactive{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:#080b12f5;text-align:center}.inactive .crystal{padding:34px 28px;max-width:420px;display:grid;justify-items:center;gap:12px}.inactive h2,.inactive p{margin:0}.inactive p{color:#b6bfd0}
+@media(max-width:440px){.consent{inset-inline:12px;bottom:12px;width:auto;padding:15px 16px}.greeting{padding:14px 16px;margin-bottom:14px}}
