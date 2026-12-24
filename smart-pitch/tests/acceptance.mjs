@@ -142,13 +142,13 @@ const listeners = {
   async a() {
     const context = await newContext('mobile');
     const page = await openPage(context, links.a);
-    await page.waitForSelector('#consent:not([hidden])');
+    await page.waitForSelector('#notice:not([hidden])');
     await page.screenshot({ type: 'jpeg', quality: 88, path: path.join(shots, 'player-consent-mobile.jpg') });
     assert.equal(await page.textContent('#current-title'), 'המתנה שלי');
     assert.ok((await page.textContent('#greeting-text')).startsWith('שלום'));
     const width = await page.evaluate(() => document.documentElement.scrollWidth);
     assert.ok(width <= 412, `גלישה לרוחב ${width}`);
-    await page.click('#consent-yes');
+    await page.click('#notice-privacy'); await page.click('#consent-yes');
     await page.waitForTimeout(400);
     await page.click('#play');
     await heard(page, 14);
@@ -173,10 +173,10 @@ const listeners = {
   async b() {
     const context = await newContext('desktop');
     const page = await openPage(context, links.b);
-    await page.waitForSelector('#consent:not([hidden])');
+    await page.waitForSelector('#notice:not([hidden])');
     assert.equal(await page.$$eval('.track', (t) => t.length), 2);
     assert.equal(await page.textContent('[data-works]'), 'שתי יצירות מקוריות');
-    await page.click('#consent-yes');
+    await page.click('#notice-privacy'); await page.click('#consent-yes');
     await page.uncheck('#continuous');
     await page.click('#play');
     await page.waitForFunction(() => document.getElementById('media').ended, null, { timeout: 60_000 });
@@ -195,18 +195,18 @@ const listeners = {
     const sent = [];
     page.on('request', (r) => { if (r.url().startsWith(env.url.api) && r.method() === 'POST') sent.push(r.url()); });
     await page.goto(links.c);
-    await page.waitForSelector('#consent:not([hidden])');
+    await page.waitForSelector('#notice:not([hidden])');
     await page.click('#play'); await heard(page, 3); // before any choice
-    await page.click('#consent-no'); await heard(page, 12);
+    await page.click('#notice-privacy'); await page.click('#consent-no'); await heard(page, 12);
     await page.reload(); await page.waitForSelector('.track');
-    truth.c = { sent, bannerAgain: await page.isVisible('#consent'), keys: await page.evaluate(() => Object.keys(localStorage)), played: 12 };
+    truth.c = { sent, bannerAgain: await page.isVisible('#notice'), keys: await page.evaluate(() => Object.keys(localStorage)), played: 12 };
     await context.close();
   },
   /** The same personal link opened by somebody else. */
   async forwarded() {
     const context = await newContext('desktop');
     const page = await openPage(context, links.a);
-    await page.click('#consent-yes'); await page.click('#play'); await heard(page, 11); await page.click('#play');
+    await page.click('#notice-privacy'); await page.click('#consent-yes'); await page.click('#play'); await heard(page, 11); await page.click('#play');
     truth.forwarded = await position(page);
     await page.waitForTimeout(400);
     await context.close();
@@ -222,7 +222,7 @@ const listeners = {
     if (!FULL) return;
     const context = await newContext('desktop');
     const page = await openPage(context, `${env.url.player}/#ad-shetehi`);
-    await page.click('#consent-yes'); await page.uncheck('#continuous'); await page.click('#play');
+    await page.click('#notice-privacy'); await page.click('#consent-yes'); await page.uncheck('#continuous'); await page.click('#play');
     await page.waitForFunction(() => document.getElementById('media').ended, null, { timeout: 240_000 });
     await page.waitForTimeout(500);
     truth.full = await page.$eval('#media', (m) => m.duration);
@@ -237,7 +237,7 @@ for (const r of runs) if (r.status === 'rejected') problems.push(r.reason.messag
   const context = await browser.newContext({ ...DEVICE.mobile, storageState: truth.aState });
   const page = await openPage(context, links.a);
   await page.waitForTimeout(1200);
-  truth.bannerOnReturn = await page.isVisible('#consent');
+  truth.bannerOnReturn = await page.isVisible('#notice');
   await context.close();
 }
 
@@ -361,14 +361,14 @@ await check('13 (נוסף)', 'ביטול קישור ומחיקת נתונים ע
 await check(9, 'השבתת שירות האנליטיקס', async () => {
   const during = await newContext('desktop');
   const playing = await openPage(during, links.b);
-  await playing.click('#consent-yes'); await playing.click('#play'); await heard(playing, 2);
+  await playing.click('#notice-privacy'); await playing.click('#consent-yes'); await playing.click('#play'); await heard(playing, 2);
   await env.stopApi();
   await heard(playing, 7); // the song goes on after the server disappears
   await playing.click('#next'); await heard(playing, 1);
   const after = await newContext('mobile');
   const page = await openPage(after, links.a);
   await page.waitForFunction(() => document.querySelectorAll('.track').length === 6);
-  assert.equal(await page.isVisible('#consent'), false);
+  assert.equal(await page.isVisible('#notice'), false);
   await page.click('[data-id=kmo-sheani]'); await heard(page, 2);
   return { continuedDuringOutage: true, newVisitDuringOutage: 'נגן מלא מתוך catalog.json', songs: 6 };
 });

@@ -89,7 +89,7 @@ const runs = {
   async mobile() {
     const { context, page } = await listener(mobile, a.url);
     assert.equal(await page.textContent('#current-title'), 'המתנה שלי'); assert.equal(await page.textContent('#greeting-text'), 'הודעת בדיקה');
-    await page.click('#consent-yes'); await page.click('#play'); await heard(page, 14); await page.click('#play');
+    await page.click('#notice-privacy'); await page.click('#consent-yes'); await page.click('#play'); await heard(page, 14); await page.click('#play');
     measured.matana = await position(page);
     await page.click('[data-id=yesh-regaim]'); await heard(page, 11); await page.click('#play');
     measured.yesh = await position(page);
@@ -99,14 +99,14 @@ const runs = {
   async desktop() {
     const { context, page } = await listener(desktop, b.url);
     assert.equal(await page.$$eval('.track', (t) => t.length), 2);
-    await page.click('#consent-yes'); await page.uncheck('#continuous'); await page.click('#play');
+    await page.click('#notice-privacy'); await page.click('#consent-yes'); await page.uncheck('#continuous'); await page.click('#play');
     if (FULL) { await page.waitForFunction(() => document.getElementById('media').ended, null, { timeout: 260_000 }); measured.full = await page.$eval('#media', (m) => m.duration); } else { await heard(page, 12); await page.click('#play'); measured.full = await position(page); }
     await page.waitForTimeout(1500); await context.close();
   },
   async refuses() {
     const { context, page } = await listener(desktop, c.url);
     const sent = []; page.on('request', (r) => { if (r.method() === 'POST') sent.push(r.url()); });
-    await page.click('#consent-no'); await page.click('#play'); await heard(page, 11);
+    await page.click('#notice-privacy'); await page.click('#consent-no'); await page.click('#play'); await heard(page, 11);
     measured.sent = sent; await context.close();
   },
 };
@@ -123,6 +123,24 @@ await check('האזנה בזמן אמת נרשמת במדויק', async () => {
   return { played: [measured.matana, measured.yesh, measured.full], recorded: [...visit.plays, other.plays[0]].map((p) => p.listened), fullSong: FULL };
 });
 await check('סירוב: מוזיקה ללא רישום', async () => { assert.deepEqual(measured.sent, []); assert.equal((await sessions(c)).length, 0); return { postRequests: 0, visits: 0 }; });
+await check('סגירת ההודעה אינה הסכמה, וההודעה אינה חוזרת', async () => {
+  const d = await make('ד׳');
+  const { context, page } = await listener(mobile, d.url);
+  const sent = []; page.on('request', (r) => { if (r.method() === 'POST') sent.push(r.url()); });
+  await page.click('#play'); await heard(page, 1); // the notice never blocks the player
+  assert.ok(await page.isVisible('#notice')); assert.ok(!(await page.isVisible('#consent')));
+  await page.click('#notice-ok'); assert.ok(!(await page.isVisible('#notice')));
+  assert.equal(await page.$eval('#media', (m) => m.paused), false);
+  await page.click('[data-id=yesh-regaim]'); await heard(page, 2); assert.ok(!(await page.isVisible('#notice')));
+  await page.reload(); await page.waitForSelector('.track'); await page.waitForTimeout(500);
+  assert.ok(!(await page.isVisible('#notice')));
+  assert.equal(await page.evaluate(() => localStorage.getItem('inmusic-consent')), null);
+  assert.deepEqual(sent, []); assert.equal((await sessions(d)).length, 0);
+  await page.click('#privacy-open'); await page.click('#consent-yes'); await page.click('#play'); await heard(page, 3); await page.click('#play');
+  await page.waitForTimeout(1200); const after = await sessions(d); assert.equal(after.length, 1); assert.equal(after[0].plays.length, 1);
+  await context.close();
+  return { postsBeforeConsent: 0, visitsAfterExplicitConsent: 1 };
+});
 await check('לוח הבקרה תואם ל-CSV ולכרטיסים', async () => {
   const s = await api(`stats?recipient=${a.id}`); const csv = await api(`export/plays?recipient=${a.id}`);
   assert.equal(s.totals.visits, 1); assert.equal(s.totals.listens, 2); assert.equal(csv.trim().split('\r\n').length, 3);

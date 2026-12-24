@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-24T11:32:19.613Z",
+  "ranAt": "2026-12-24T13:00:46.740Z",
   "fullSong": true,
   "passed": 13,
   "total": 13,
@@ -12,9 +12,9 @@
       "evidence": {
         "recipients": 3,
         "links": [
-          "http://localhost:8850/?p=pUFz…",
-          "http://localhost:8850/?p=a2aw…",
-          "http://localhost:8850/?p=jJBh…"
+          "http://localhost:8850/?p=m5W5…",
+          "http://localhost:8850/?p=Mlro…",
+          "http://localhost:8850/?p=UkXg…"
         ]
       }
     },
@@ -23,9 +23,9 @@
       "name": "האזנה חלקית לשיר",
       "ok": true,
       "evidence": {
-        "playerPosition": 14.05642,
-        "recordedSeconds": 14.05642,
-        "stoppedAt": 14.05642,
+        "playerPosition": 14.044282,
+        "recordedSeconds": 14.044282,
+        "stoppedAt": 14.044282,
         "completion": 0.06583760068154733
       }
     },
@@ -65,7 +65,7 @@
           "gur-aryeh",
           "yesh-regaim"
         ],
-        "skipAndMuteNotCounted": 2.7886480000000002
+        "skipAndMuteNotCounted": 2.7891529999999998
       }
     },
     {
@@ -150,8 +150,8 @@
           "השלמה ממוצעת": "45%",
           "האזנות חוזרות": "1"
         },
-        "playedSeconds": 264.58697,
-        "recordedSeconds": 264.60467800000004,
+        "playedSeconds": 264.55666,
+        "recordedSeconds": 264.577699,
         "csvRows": 7
       }
     },

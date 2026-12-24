@@ -151,23 +151,33 @@ media.addEventListener('error', () => {
   status.textContent = 'שגיאה בניגון';
 });
 
+const NOTICE = 'inmusic-notice';
+/** The notice only informs. Closing it stores that it was read; measuring still needs an explicit yes in the preferences. */
 function setupConsent() {
-  const box = $('consent');
+  const box = $('consent'), notice = $('notice'), openers = [$('notice-privacy'), $('privacy-open')];
+  const show = (open) => { box.hidden = !open; openers.forEach((b) => b.setAttribute('aria-expanded', String(open))); };
+  const noticeRead = () => { try { return localStorage.getItem(NOTICE) === 'read'; } catch { return false; } };
   $('consent-text').textContent = token
     ? 'קיבלתם קישור אישי. באישורכם, נתוני ההאזנה ישויכו לפנייה שנשלחה אליכם ויעזרו לנו להציע יצירות מתאימות. המוזיקה פתוחה במלואה בכל בחירה.'
     : 'באישורכם נמדוד אילו יצירות הושמעו ולכמה זמן, בלי פרטים מזהים. המוזיקה פתוחה במלואה בכל בחירה.';
-  const close = () => { box.hidden = true; $('consent-status').textContent = ''; };
+  const close = () => { show(false); notice.hidden = true; $('consent-status').textContent = ''; };
+  $('notice-ok').addEventListener('click', () => { try { localStorage.setItem(NOTICE, 'read'); } catch { /* storage blocked */ } close(); });
   $('consent-yes').addEventListener('click', () => { analytics.grant(); close(); });
   $('consent-no').addEventListener('click', () => { analytics.deny(); close(); });
   $('privacy-open').hidden = false;
-  $('privacy-open').addEventListener('click', () => { $('consent-delete').hidden = !analytics.hasData(); box.hidden = false; $('consent-yes').focus(); });
+  for (const b of openers) b.addEventListener('click', () => {
+    if (!box.hidden) return show(false);
+    $('consent-delete').hidden = !analytics.hasData();
+    show(true);
+    $('consent-yes').focus();
+  });
   $('consent-delete').addEventListener('click', async () => {
     const ok = await analytics.forget();
     $('consent-delete').hidden = ok;
     $('consent-status').textContent = ok ? 'הנתונים נמחקו והמדידה כבויה.' : 'המחיקה לא הושלמה. נסו שוב בעוד רגע.';
   });
   if (analytics.consent() === 'granted') analytics.start();
-  else if (analytics.consent() !== 'denied') box.hidden = false;
+  else if (analytics.consent() !== 'denied') notice.hidden = noticeRead();
 }
 
 const collection = await loadCollection();
