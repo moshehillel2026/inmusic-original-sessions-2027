@@ -1,8 +1,8 @@
 {
-  "ranAt": "2026-12-24T12:27:05.115Z",
+  "ranAt": "2026-12-24T13:05:42.026Z",
   "target": "cloudflare",
-  "passed": 10,
-  "total": 10,
+  "passed": 11,
+  "total": 11,
   "results": [
     {
       "name": "הנגן וה-API סגורים ללא מפתח",
@@ -39,7 +39,7 @@
       "name": "קטלוג ותמונות במרכז הניהול",
       "ok": true,
       "evidence": {
-        "songs": 7
+        "songs": 6
       }
     },
     {
@@ -47,16 +47,16 @@
       "ok": true,
       "evidence": {
         "played": [
-          14.044742,
-          11.038202,
-          189.6
+          14.048888,
+          11.059499,
+          12.039428
         ],
         "recorded": [
-          14.044742,
-          11.038202,
-          189.6
+          14.048888,
+          11.059499,
+          12.039428
         ],
-        "fullSong": true
+        "fullSong": false
       }
     },
     {
@@ -68,15 +68,23 @@
       }
     },
     {
+      "name": "סגירת ההודעה אינה הסכמה, וההודעה אינה חוזרת",
+      "ok": true,
+      "evidence": {
+        "postsBeforeConsent": 0,
+        "visitsAfterExplicitConsent": 1
+      }
+    },
+    {
       "name": "לוח הבקרה תואם ל-CSV ולכרטיסים",
       "ok": true,
       "evidence": {
-        "active_links": 3,
+        "active_links": 6,
         "visits": 1,
         "browsers": 1,
         "plays": 2,
         "listens": 2,
-        "seconds": 25.082943999999998,
+        "seconds": 25.108387,
         "completed": 0,
         "completion": 0.060220483903185795,
         "unique_listens": 2,
