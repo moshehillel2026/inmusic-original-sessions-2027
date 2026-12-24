@@ -1,6 +1,6 @@
 # סביבת סקירה ב-Cloudflare
 
-**מצב: מוכנה לפריסה, טרם נפרסה.** אותם קבצים בדיוק נבדקו בהעתק מקומי, 10 מתוך 10: [`evidence/cloud-replica.json`](evidence/cloud-replica.json).
+**מצב: פעילה מ-24.12.2026, בחשבון נפרד ל-InMusic.** תוצאות: [דוח בדיקות בענן](CLOUD-TEST-REPORT.md).
 
 | משאב | גישה |
 |---|---|
@@ -23,3 +23,10 @@
 ## פקודות
 
 `npm run cloud plan` בדיקה בלבד · `npm run cloud deploy` פריסה · `npm run cloud verify` השוואת שאר המשאבים · `npm run test:cloud` בדיקות
+
+בסביבת עבודה שבה האסימון נשמר כסוד רשת, יש להגדיר לפני הפקודות `NODE_USE_ENV_PROXY=1`.
+
+## החלפת מפתחות וסגירה
+
+מחיקת `.local/cloud/state.json` והרצת `npm run cloud deploy -- --adopt` יוצרות מפתחות חדשים ומבטלות את הישנים. כניסה קיימת למרכז הניהול נשארת בתוקף עד 12 שעות.
+לסגירת הסביבה מוחקים בלוח Cloudflare את שלושת ה-Workers ואת המסד `inmusic-review`.

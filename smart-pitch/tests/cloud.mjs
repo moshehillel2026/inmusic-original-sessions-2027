@@ -140,8 +140,10 @@ await check('שירים חדשים מופיעים בנגן ללא פריסה', a
 });
 await check('ביטול קישור ומחיקה על ידי המאזין', async () => {
   const context = await browser.newContext({ ...mobile, storageState: measured.state }); const page = await context.newPage();
+  // A slow visit report must not survive a deletion requested right after opening the page.
+  await page.route('**/v1/session', async (route) => { await new Promise((done) => setTimeout(done, 1500)); await route.continue(); });
   await page.goto(a.url); await page.click('#privacy-open'); await page.click('#consent-delete');
-  await page.waitForFunction(() => document.getElementById('consent-status').textContent.includes('נמחקו')); assert.equal((await sessions(a)).length, 0);
+  await page.waitForFunction(() => document.getElementById('consent-status').textContent.includes('נמחקו')); await page.waitForTimeout(2000); assert.equal((await sessions(a)).length, 0);
   await api(`links/${a.link.id}/revoke`, 'POST'); await page.reload(); await page.waitForSelector('#inactive:not([hidden])'); await context.close();
   return { sessions: 0, revoked: true };
 });

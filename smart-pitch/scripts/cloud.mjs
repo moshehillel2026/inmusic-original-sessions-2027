@@ -85,8 +85,8 @@ if (command === 'deploy') {
   }
   wrangler(account, 'd1', 'migrations', 'apply', DATABASE, '--remote', '-c', file('api.json'));
   const { songs } = JSON.parse(fs.readFileSync(path.join(here, 'player/catalog.json'), 'utf8'));
-  save('seed.sql', songs.map((s, i) => { const row = { ...s, status: 'available', position: i + 1, visible: 1 }; return `INSERT INTO songs (${SONG_COLUMNS.join(',')}) VALUES (${SONG_COLUMNS.map((c) => sql(row[c])).join(',')}) ON CONFLICT(id) DO NOTHING;`; }).join('\n'));
-  wrangler(account, 'd1', 'execute', DATABASE, '--remote', '-y', '-c', file('api.json'), '--file', file('seed.sql'));
+  const seed = songs.map((s, i) => { const row = { ...s, status: 'available', position: i + 1, visible: 1 }; return `INSERT INTO songs (${SONG_COLUMNS.join(',')}) VALUES (${SONG_COLUMNS.map((c) => sql(row[c])).join(',')}) ON CONFLICT(id) DO NOTHING;`; }).join(' ');
+  wrangler(account, 'd1', 'execute', DATABASE, '--remote', '-y', '-c', file('api.json'), '--command', seed);
   for (const name of ['api', 'player', 'admin']) {
     const extra = [];
     if (secrets[name]) { save(`${name}.secrets.json`, secrets[name]); extra.push('--secrets-file', file(`${name}.secrets.json`)); }

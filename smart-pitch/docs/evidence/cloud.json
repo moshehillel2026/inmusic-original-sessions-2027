@@ -1,0 +1,108 @@
+{
+  "ranAt": "2026-12-24T12:27:05.115Z",
+  "target": "cloudflare",
+  "passed": 10,
+  "total": 10,
+  "results": [
+    {
+      "name": "הנגן וה-API סגורים ללא מפתח",
+      "ok": true,
+      "evidence": {
+        "/": 401,
+        "/index.html": 401,
+        "/player.js": 401,
+        "/catalog.json": 401,
+        "/v1/catalog": 401,
+        "/v1/link/AAAAAAAAAAAAAAAAAAAAAA": 401,
+        "/media/matana.mp4": 401
+      }
+    },
+    {
+      "name": "ללא אינדוקס",
+      "ok": true,
+      "evidence": "X-Robots-Tag בשני האתרים, robots.txt חוסם"
+    },
+    {
+      "name": "מרכז הניהול סגור ללא כניסה",
+      "ok": true,
+      "evidence": {
+        "/": 302,
+        "/app.js": 302,
+        "/api/me": 401,
+        "/api/recipients": 401,
+        "/api/stats": 401,
+        "/api/export/recipients": 401,
+        "/api/catalog": 401
+      }
+    },
+    {
+      "name": "קטלוג ותמונות במרכז הניהול",
+      "ok": true,
+      "evidence": {
+        "songs": 7
+      }
+    },
+    {
+      "name": "האזנה בזמן אמת נרשמת במדויק",
+      "ok": true,
+      "evidence": {
+        "played": [
+          14.044742,
+          11.038202,
+          189.6
+        ],
+        "recorded": [
+          14.044742,
+          11.038202,
+          189.6
+        ],
+        "fullSong": true
+      }
+    },
+    {
+      "name": "סירוב: מוזיקה ללא רישום",
+      "ok": true,
+      "evidence": {
+        "postRequests": 0,
+        "visits": 0
+      }
+    },
+    {
+      "name": "לוח הבקרה תואם ל-CSV ולכרטיסים",
+      "ok": true,
+      "evidence": {
+        "active_links": 3,
+        "visits": 1,
+        "browsers": 1,
+        "plays": 2,
+        "listens": 2,
+        "seconds": 25.082943999999998,
+        "completed": 0,
+        "completion": 0.060220483903185795,
+        "unique_listens": 2,
+        "repeats": 0
+      }
+    },
+    {
+      "name": "שירים חדשים מופיעים בנגן ללא פריסה",
+      "ok": true,
+      "evidence": {
+        "played": true,
+        "hiddenAfterTest": true
+      }
+    },
+    {
+      "name": "ביטול קישור ומחיקה על ידי המאזין",
+      "ok": true,
+      "evidence": {
+        "sessions": 0,
+        "revoked": true
+      }
+    },
+    {
+      "name": "יציאה מבטלת את הכניסה בשרת",
+      "ok": true,
+      "evidence": "העוגייה הישנה נדחתה"
+    }
+  ]
+}
