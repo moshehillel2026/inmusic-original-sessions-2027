@@ -17,7 +17,7 @@ export default {
       else { console.error(error); response = json({ error: 'שגיאת שרת' }, 500); }
     }
     const headers = new Headers(response.headers);
-    const media = new URL(env.PLAYER_URL).origin;
+    const media = new URL(env.MEDIA_URL || env.PLAYER_URL).origin;
     headers.set('content-security-policy', `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https: ${media}; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`);
     headers.set('x-content-type-options', 'nosniff');
     headers.set('x-frame-options', 'DENY');
@@ -50,7 +50,7 @@ async function api(request, env, url, [resource, id, action]) {
   const body = () => readJson(request, 200_000);
   switch (key) {
     case 'POST logout': return logout(request, db);
-    case 'GET me': return json({ environment: env.ENVIRONMENT, player_url: env.PLAYER_URL });
+    case 'GET me': return json({ environment: env.ENVIRONMENT, player_url: env.PLAYER_URL, media_url: env.MEDIA_URL || env.PLAYER_URL });
     case 'GET stats': return json(await stats(db, filters(url)));
     case 'GET export/:id':
       if (!['plays', 'visits', 'recipients'].includes(id)) break;

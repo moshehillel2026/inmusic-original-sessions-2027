@@ -43,7 +43,7 @@ export function createAnalytics({ api, token, media, currentSong }) {
   }
   // text/plain keeps this a simple request; keepalive lets the final report survive closing the page.
   const post = (path, body) => fetch(api + path, {
-    method: 'POST', body: JSON.stringify(body), headers: { 'content-type': 'text/plain' }, keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer',
+    method: 'POST', body: JSON.stringify(body), headers: { 'content-type': 'text/plain' }, keepalive: true, credentials: 'same-origin', referrerPolicy: 'no-referrer',
   }).then((r) => r.ok, () => false);
 
   function openVisit() {

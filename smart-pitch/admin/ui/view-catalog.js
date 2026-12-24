@@ -1,6 +1,6 @@
 import { SONG_STATUSES, api, area, clock, field, h, icon, input, openForm, select, toast } from './ui.js';
 
-const media = (me, path) => (path.startsWith('https:') ? path : me.player_url + path.split('/').map(encodeURIComponent).join('/'));
+const media = (me, path) => (path.startsWith('https:') ? path : me.media_url + path.split('/').map(encodeURIComponent).join('/'));
 function seconds(value) {
   if (!value) return null;
   const match = value.match(/^(\d{1,3}):([0-5]\d)$/);

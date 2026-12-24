@@ -23,7 +23,7 @@ async function loadCollection() {
   bundled.catch(() => {});
   if (api) {
     try {
-      const { status: code, body } = await getJson(`${api}${token ? `/v1/link/${encodeURIComponent(token)}` : '/v1/catalog'}`, { signal: AbortSignal.timeout(API_TIMEOUT_MS), credentials: 'omit' });
+      const { status: code, body } = await getJson(`${api}${token ? `/v1/link/${encodeURIComponent(token)}` : '/v1/catalog'}`, { signal: AbortSignal.timeout(API_TIMEOUT_MS), credentials: 'same-origin' });
       if (code === 200 && body.songs.length) return { songs: body.songs, message: body.message, online: true };
       if (code === 404 || code === 410) return { inactive: true };
     } catch { /* offline: fall through */ }

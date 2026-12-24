@@ -7,6 +7,7 @@ import path from 'node:path';
 import esbuild from 'esbuild';
 import { Miniflare, Response, convertV4MiniflareOptions } from 'miniflare';
 import { insertSong } from '../shared/domain.js';
+import { bundleWorker } from './bundle.mjs';
 
 const here = path.resolve(import.meta.dirname, '..');
 const repo = path.resolve(here, '..');
@@ -85,4 +86,26 @@ export async function startEnvironment({ ports, persist, adminKey = randomBytes(
   await new Promise((resolve, reject) => server.once('error', reject).listen(ports.player, '127.0.0.1', resolve));
   const stopApi = () => mf.dispose();
   return { url, adminKey, db, stopApi, async stop() { server.closeAllConnections(); server.close(); await mf.dispose(); } };
+}
+
+/** The cloud review layout on this machine: the exact bundles that would be deployed, wired the same way. */
+export async function startCloudReplica({ ports }) {
+  const url = { player: `http://localhost:${ports.player}`, admin: `http://localhost:${ports.admin}`, media: `http://localhost:${ports.media}/` };
+  const keys = { admin: randomBytes(32).toString('base64url'), review: randomBytes(16).toString('base64url') };
+  const hash = (value) => createHash('sha256').update(value).digest('hex');
+  const [api, player, admin] = await Promise.all(['api', 'player', 'admin'].map(bundleWorker));
+  const base = { modules: true, compatibilityDate: '2026-12-01' };
+  const mf = new Miniflare(convertV4MiniflareOptions({
+    host: '127.0.0.1', port: 0,
+    workers: [
+      { ...base, name: 'api', script: api, d1Databases: { DB: 'inmusic-review' }, bindings: { ALLOWED_ORIGINS: url.player } },
+      { ...base, name: 'player', script: player, serviceBindings: { API: 'api' }, bindings: { MEDIA_URL: url.media, REVIEW_KEY_HASH: hash(keys.review) }, unsafeDirectSockets: [{ host: '127.0.0.1', port: ports.player }] },
+      { ...base, name: 'admin', script: admin, d1Databases: { DB: 'inmusic-review' }, bindings: { ENVIRONMENT: 'review', PLAYER_URL: `${url.player}/`, MEDIA_URL: url.media, ADMIN_KEY_HASH: hash(keys.admin) }, unsafeDirectSockets: [{ host: '127.0.0.1', port: ports.admin }] },
+    ],
+  }));
+  await mf.ready;
+  await prepareDatabase(await mf.getD1Database('DB', 'admin'));
+  const media = playerServer('');
+  await new Promise((resolve, reject) => media.once('error', reject).listen(ports.media, '127.0.0.1', resolve));
+  return { url, keys, async stop() { media.closeAllConnections(); media.close(); await mf.dispose(); } };
 }

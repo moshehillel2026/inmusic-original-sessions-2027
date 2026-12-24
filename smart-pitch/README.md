@@ -44,7 +44,7 @@ npm run review
 
 ## מסמכים
 
-[ארכיטקטורה](docs/ARCHITECTURE.md) · [דוח בדיקות](docs/TEST-REPORT.md) · [עלויות ומכסות](docs/COSTS.md) · [מגבלות ונושאים פתוחים](docs/LIMITATIONS.md) · [תוכנית חיבור](docs/INTEGRATION-PLAN.md) · [צילומי מסך](docs/screenshots)
+[ארכיטקטורה](docs/ARCHITECTURE.md) · [דוח בדיקות](docs/TEST-REPORT.md) · [עלויות ומכסות](docs/COSTS.md) · [מגבלות ונושאים פתוחים](docs/LIMITATIONS.md) · [תוכנית חיבור](docs/INTEGRATION-PLAN.md) · [סביבת סקירה בענן](docs/CLOUD-REVIEW.md) · [צילומי מסך](docs/screenshots)
 
 ## בדיקות
 

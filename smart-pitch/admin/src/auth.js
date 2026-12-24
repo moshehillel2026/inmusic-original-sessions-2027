@@ -1,16 +1,12 @@
 // Login with one long random access key. Only its SHA-256 is stored, as a Worker secret.
 // The key has 256 bits of entropy, so a fast hash is safe and stays inside the free CPU limit.
-import { json, randomToken, readJson } from '../../shared/http.js';
+import { json, randomToken, readJson, sha256 } from '../../shared/http.js';
 import { HttpError } from '../../shared/validate.js';
 
 const COOKIE = '__Host-inmusic-admin';
 const SESSION_MS = 12 * 3600_000;
 const MAX_FAILURES_PER_MINUTE = 10;
 
-export async function sha256(value) {
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
-  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
-}
 const cookieToken = (request) => request.headers.get('cookie')?.match(new RegExp(`(?:^|;\\s*)${COOKIE}=([\\w-]+)`))?.[1];
 const cookie = (value, maxAge) => `${COOKIE}=${value}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${maxAge}`;
 

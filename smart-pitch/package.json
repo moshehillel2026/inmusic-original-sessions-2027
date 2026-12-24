@@ -3,13 +3,17 @@
   "version": "1.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "review": "node scripts/review.mjs",
     "check": "node scripts/check-catalog.mjs",
     "test:api": "node --test tests/api.test.mjs",
     "test:acceptance": "node tests/acceptance.mjs",
-    "build:check": "wrangler deploy --dry-run -c public-api/wrangler.jsonc && wrangler deploy --dry-run -c admin/wrangler.jsonc"
+    "build:check": "wrangler deploy --dry-run -c public-api/wrangler.jsonc && wrangler deploy --dry-run -c admin/wrangler.jsonc",
+    "test:cloud": "node tests/cloud.mjs",
+    "cloud": "node scripts/cloud.mjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2",
