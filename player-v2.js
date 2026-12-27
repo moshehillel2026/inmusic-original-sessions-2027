@@ -1,4 +1,5 @@
 const songs=[
+ {id:'ani-yachol-livchor',title:'אני יכול לבחור',mood:'אמונה ובחירה',seconds:203.96,src:'media/ani-yachol-livchor.mp4.mp4',cover:'covers/ani-yachol-livchor.jpg'},
  {id:'gur-aryeh',title:'גור אריה',mood:'אהבת אב לבנו',seconds:256,src:'media/gur-aryeh.mp4.mp4',cover:'covers/gur-aryeh.webp.png'},
  {id:'kmo-sheani',title:'כמו שאני',mood:'אהבה וקבלה',seconds:236.8,src:'kmo-sheani.mp4',fallback:'media/kmo-sheani.mp4'},
  {id:'yesh-regaim',title:'יש רגעים',mood:'ילדות, זיכרונות ונוסטלגיה',seconds:219.77},
