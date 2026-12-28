@@ -28,13 +28,15 @@
 <main>
 <aside class="library card" aria-label="ספריית השירים שלי"><div class="library-head"><h2>השירים שלי</h2><span id="count"></span><button id="sort" type="button" aria-pressed="false">שינוי סדר</button></div><p id="order-status" role="status"></p><div id="songs" role="list"></div><label class="follow continuous"><input id="continuous" type="checkbox"><span>ניגון רצוף לפי הסדר</span></label></aside>
 <section class="player card" aria-label="נגן">
+ <div class="fit">
  <div class="stage"><video id="media" playsinline preload="auto" aria-label="סרטון קריוקי"></video><img id="stage-cover" data-cover alt=""><button id="stage-play" type="button" aria-label="ניגון"><svg><use href="#i-play"/></svg></button></div>
  <div class="deck">
-  <div class="now"><img class="thumb" data-cover alt=""><div><h2 data-title></h2><p id="subtitle"></p></div></div>
-  <div class="options"><div class="segment" role="group" aria-label="מקור השמע"><button type="button" data-source="original">שיר מקורי</button><button type="button" data-source="playback">פלייבק</button></div><button id="video-toggle" class="chip" type="button">סרטון קריוקי</button></div>
+  <div class="top"><div class="now"><img class="thumb" data-cover alt=""><div><h2 data-title></h2><p id="subtitle"></p></div></div>
+  <div class="options"><div class="segment" role="group" aria-label="מקור השמע"><button type="button" data-source="original">שיר מקורי</button><button type="button" data-source="playback">פלייבק</button></div><button id="video-toggle" class="chip" type="button">סרטון קריוקי</button></div></div>
   <div class="timebar" dir="ltr"><span data-elapsed>0:00</span><input data-seek type="range" min="0" max="1000" step="1" value="0" aria-label="מיקום בשיר"><span data-duration></span></div>
   <div class="transport" dir="ltr"><button class="icon" type="button" data-back aria-label="חזרה של 10 שניות" title="חזרה של 10 שניות"><svg><use href="#i-back"/></svg></button><div class="center"><button id="prev" class="icon" type="button" aria-label="השיר הקודם" title="השיר הקודם"><svg><use href="#i-prev"/></svg></button><button class="play" type="button" data-play><svg class="p"><use href="#i-play"/></svg><svg class="s"><use href="#i-pause"/></svg></button><button id="next" class="icon" type="button" aria-label="השיר הבא" title="השיר הבא"><svg><use href="#i-next"/></svg></button></div><div class="volume"><button id="mute" class="icon" type="button"><svg class="v"><use href="#i-vol"/></svg><svg class="m"><use href="#i-mute"/></svg></button><input id="volume" type="range" min="0" max="1" step=".01" value="1" aria-label="עוצמת שמע"></div></div>
   <p id="status" role="status"></p>
+ </div>
  </div>
  <audio id="playback" preload="auto"></audio>
 </section>

@@ -90,8 +90,12 @@
     if (on) start();
     frame();
   }
+  /** One mode at a time: original song (cover), karaoke clip (original sound) or playback. The full-screen bar chooses the sound only. */
   function showSource() {
-    all('[data-source]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.source === source)));
+    all('.mini [data-source]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.source === source)));
+    const mode = source === 'original' && prefs.video ? 'karaoke' : source;
+    all('.player [data-source]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.source === mode)));
+    $('video-toggle').setAttribute('aria-pressed', String(mode === 'karaoke'));
     all('[data-source=playback]').forEach((b) => b.classList.toggle('missing', !song.playbackUrl));
   }
   const showLength = () => all('[data-duration]').forEach((x) => { x.textContent = fmt(clock().duration || song.duration); });
@@ -224,15 +228,15 @@
   function setVideo(on) {
     prefs.video = on; save();
     document.body.classList.toggle('no-video', !on);
-    $('video-toggle').setAttribute('aria-pressed', String(on));
-    frame(); lyrics.scroll(false);
+    showSource(); frame(); lyrics.scroll(false);
   }
 
   // ---- controls
   all('[data-play], #stage-play').forEach((b) => b.addEventListener('click', toggle));
   video.addEventListener('click', toggle); $('stage-cover').addEventListener('click', toggle);
   all('[data-source]').forEach((b) => b.addEventListener('click', () => {
-    if (b.dataset.source === 'playback' && !song.playbackUrl) $('playback-file').click(); else setSource(b.dataset.source);
+    if (b.dataset.source === 'playback' && !song.playbackUrl) $('playback-file').click();
+    else { setSource(b.dataset.source); if (source === 'original' && b.closest('.player')) setVideo(false); }
   }));
   all('[data-back]').forEach((b) => b.addEventListener('click', () => seekTo(Math.max(0, clock().currentTime - 10))));
   $('prev').addEventListener('click', () => go(-1)); $('next').addEventListener('click', () => go(1));
@@ -240,7 +244,7 @@
   $('continuous').addEventListener('change', (e) => { prefs.continuous = e.target.checked; save(); });
   $('mute').addEventListener('click', () => { muted = !muted; applyMute(); });
   $('volume').addEventListener('input', (e) => { video.volume = playback.volume = +e.target.value; muted = false; applyMute(); });
-  $('video-toggle').addEventListener('click', () => setVideo(!prefs.video));
+  $('video-toggle').addEventListener('click', () => { setSource('original'); setVideo(true); });
   $('smaller').addEventListener('click', () => setSize(-SIZE.step));
   $('larger').addEventListener('click', () => setSize(SIZE.step));
   $('follow').addEventListener('change', (e) => { prefs.follow = e.target.checked; save(); lyrics.setFollow(prefs.follow); });

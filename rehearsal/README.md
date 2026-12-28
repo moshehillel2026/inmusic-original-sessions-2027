@@ -89,5 +89,9 @@ node tests/acceptance.mjs https://inmusic-rehearsal.buycity2014.workers.dev/ lap
 ```
 
 ```bash
+node tests/layout.mjs
+```
+
+```bash
 node tests/order.mjs https://inmusic-rehearsal.buycity2014.workers.dev/
 ```

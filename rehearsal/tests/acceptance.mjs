@@ -70,12 +70,18 @@ async function run(device) {
     ok('no sideways overflow', (await state()).sw <= width);
 
     await p.setInputFiles('#playback-file', `${tmp}/other.m4a`); await p.waitForFunction(() => document.querySelector('#status.bad')); ok('a playback of another length is refused', (await state()).ap);
+    const modes = () => p.evaluate(() => [...document.querySelectorAll('.player [data-source], #video-toggle')].filter((b) => b.getAttribute('aria-pressed') === 'true' && getComputedStyle(b).backgroundColor === 'rgb(235, 204, 141)').map((b) => b.dataset.source || 'karaoke').join());
+    const clipSeen = () => p.evaluate(() => { const v = document.querySelector('.stage'), c = document.getElementById('stage-cover'); return !!v.offsetWidth && getComputedStyle(c).visibility === 'hidden'; });
+    await seek(50); await p.click('.player [data-source=original]'); const m1 = [await modes(), await clipSeen(), (await state()).v]; await p.click('#video-toggle'); const m2 = [await modes(), await clipSeen(), (await state()).v];
+    ok('modes: original, then karaoke clip; one gold button, same place', m1.join() === 'original,false,50' && m2.join() === 'karaoke,true,50', `${m1} | ${m2}`);
     await seek(84); await p.setInputFiles('#playback-file', `${tmp}/playback.m4a`); await p.waitForFunction(() => document.querySelector('.player [data-source=playback][aria-pressed=true]')); await p.waitForTimeout(400); s = await state();
     ok('playback attached, same place in the song', Math.abs(s.a - 84) < 0.1 && s.vm && s.on === segs[13].text, s.a.toFixed(2));
-    if (await p.locator('#video-toggle').getAttribute('aria-pressed') === 'false') await p.click('#video-toggle');
+    ok('modes: only the playback is gold', await modes() === 'playback' && await clipSeen());
     await p.locator('.player [data-play]').click(); await p.waitForTimeout(3500); s = await state();
     ok('karaoke clip follows the playback, without its own sound', !s.ap && !s.vp && s.vm && Math.abs(s.v - s.a) < 0.12, `${Math.round((s.v - s.a) * 1000)} ms`);
-    await p.locator('.player [data-source=original]').click(); await p.waitForTimeout(500); s = await state(); ok('back to the original while playing', s.ap && !s.vp && !s.vm && s.v > 87 && s.v < 90, s.v.toFixed(2));
+    await p.locator('.player [data-source=original]').click(); await p.waitForTimeout(500); s = await state(); ok('back to the original while playing', s.ap && !s.vp && !s.vm && s.v > 87 && s.v < 90 && await modes() === 'original', s.v.toFixed(2));
+    const hop = []; for (const b of ['[data-source=playback]', '#video-toggle', '[data-source=playback]', '#video-toggle']) { const was = await p.evaluate(() => { const v = document.getElementById('media'), a = document.getElementById('playback'); return a.paused ? v.currentTime : a.currentTime; }), at = Date.now(); await p.click(`.player ${b}`); await p.waitForTimeout(500); s = await state(); const now = s.ap ? s.v : s.a; hop.push([await modes(), Math.round((now - was) * 1000 - (Date.now() - at)), s.ap ? s.vm : !s.vm]); }
+    ok('modes: switching while playing keeps the place', hop.map((h) => h[0]).join() === 'playback,karaoke,playback,karaoke' && hop.every((h) => Math.abs(h[1]) < 350 && !h[2]), hop.map((h) => `${h[1]} ms`).join(', '));
 
     await p.click('#full'); await p.waitForTimeout(700); s = await state();
     ok('full screen: lyrics, next lines, compact controls', s.seen && s.ahead >= 1 && await p.locator('.mini [data-play]').isVisible() && await p.locator('.mini [data-seek]').evaluate((e) => e.offsetWidth >= 100), `${s.ahead} ahead`);
